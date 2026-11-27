@@ -454,14 +454,13 @@ def draw_meme(c):
 
 
 def main():
-    output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", os.environ.get("OUTPUT_DIR", "/output")))
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.png"
     canvas = PillowCanvas() if Image is not None else BitmapCanvas()
     draw_meme(canvas)
     canvas.save(output_path)
     output_path.chmod(0o644)
-    output_dir.chmod(0o755)
 
 
 if __name__ == "__main__":
